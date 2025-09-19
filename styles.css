@@ -1,0 +1,382 @@
+/* General styles */
+body {
+    font-family: 'Poppins', sans-serif; /* Usando a nova fonte */
+    line-height: 1.6;
+    margin: 0;
+    transition: background-color 0.4s ease, color 0.4s ease; /* Transição suave para mudança de tema */
+}
+
+/* Variáveis CSS para temas */
+:root {
+    /* Light Theme */
+    --background-color-light: #f4f7f9;
+    --text-color-light: #333;
+    --header-bg-light: #fff;
+    --card-bg-light: #fff;
+    --link-color-light: #555;
+    --link-hover-light: #007bff;
+    --button-bg-light: #007bff;
+    --button-hover-bg-light: #0056b3;
+    --box-shadow-light: rgba(0, 0, 0, 0.08);
+    --logo-color-light: #0056b3;
+}
+
+body.light-theme {
+    background-color: var(--background-color-light);
+    color: var(--text-color-light);
+}
+
+body.light-theme .header {
+    background-color: var(--header-bg-light);
+    box-shadow: 0 2px 15px var(--box-shadow-light);
+}
+
+body.light-theme .header__logo {
+    color: var(--logo-color-light);
+}
+
+body.light-theme .header__nav-link {
+    color: var(--link-color-light);
+}
+
+body.light-theme .header__nav-link:hover {
+    color: var(--link-hover-light);
+}
+
+body.light-theme .news-card,
+body.light-theme .banner-card {
+    background: var(--card-bg-light);
+    box-shadow: 0 6px 20px var(--box-shadow-light);
+}
+
+body.light-theme .banner-card__button,
+body.light-theme .news-card__button {
+    background-color: var(--button-bg-light);
+}
+
+body.light-theme .banner-card__button:hover,
+body.light-theme .news-card__button:hover {
+    background-color: var(--button-hover-bg-light);
+}
+
+/* Dark Theme */
+body.dark-theme {
+    --background-color-dark: #282c36;
+    --text-color-dark: #e0e0e0;
+    --header-bg-dark: #1e2129;
+    --card-bg-dark: #3a3f4a;
+    --link-color-dark: #bbb;
+    --link-hover-dark: #66b3ff;
+    --button-bg-dark: #4a90e2;
+    --button-hover-bg-dark: #3a7bd5;
+    --box-shadow-dark: rgba(0, 0, 0, 0.3);
+    --logo-color-dark: #91caff;
+
+    background-color: var(--background-color-dark);
+    color: var(--text-color-dark);
+}
+
+body.dark-theme .header {
+    background-color: var(--header-bg-dark);
+    box-shadow: 0 2px 15px var(--box-shadow-dark);
+}
+
+body.dark-theme .header__logo {
+    color: var(--logo-color-dark);
+}
+
+body.dark-theme .header__nav-link {
+    color: var(--link-color-dark);
+}
+
+body.dark-theme .header__nav-link:hover {
+    color: var(--link-hover-dark);
+}
+
+body.dark-theme .news-card,
+body.dark-theme .banner-card {
+    background: var(--card-bg-dark);
+    box-shadow: 0 6px 20px var(--box-shadow-dark);
+}
+
+body.dark-theme .banner-card__button,
+body.dark-theme .news-card__button {
+    background-color: var(--button-bg-dark);
+}
+
+body.dark-theme .banner-card__button:hover,
+body.dark-theme .news-card__button:hover {
+    background-color: var(--button-hover-bg-dark);
+}
+
+
+/* Header and Nav */
+.header {
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.header__logo {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: color 0.4s ease;
+}
+
+.header__nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 30px;
+}
+
+.header__nav-link {
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Underline animation for nav links */
+.header__nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--link-hover-light); /* Will be overridden by theme-specific hover color */
+    transition: width 0.3s ease-out;
+}
+
+body.dark-theme .header__nav-link::after {
+    background-color: var(--link-hover-dark);
+}
+
+
+.header__nav-link:hover::after {
+    width: 100%;
+}
+
+/* Theme Toggle Button */
+.theme-toggle-button {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.2s ease-in-out;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px; /* Adjust size */
+    height: 40px; /* Adjust size */
+    border-radius: 50%;
+    color: var(--text-color-light); /* Default icon color */
+}
+
+body.dark-theme .theme-toggle-button {
+    color: var(--text-color-dark);
+}
+
+.theme-toggle-button:hover {
+    transform: scale(1.1);
+}
+
+.theme-toggle-button .icon {
+    display: none; /* Hide both by default */
+}
+
+.light-theme .theme-toggle-button .light-icon {
+    display: inline-block; /* Show light icon in light theme */
+}
+
+.dark-theme .theme-toggle-button .dark-icon {
+    display: inline-block; /* Show dark icon in dark theme */
+}
+
+
+/* Main Content Layout */
+.main-content {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Card styles (for all cards) */
+.news-card, .banner-card {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Hover effect for cards */
+.news-card:hover, .banner-card:hover {
+    transform: translateY(-10px) scale(1.02);
+}
+
+.banner-section {
+    margin-bottom: 50px;
+}
+
+.banner-card {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Image takes 2/3, content 1/3 */
+    gap: 0; /* No gap between image and content */
+    max-height: 450px; /* Limit banner height */
+}
+
+.banner-card__image {
+    width: 100%;
+    height: 100%; /* Fill the grid area */
+    display: block;
+    object-fit: cover; /* Ensure image covers the area without distortion */
+}
+
+.banner-card__content {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.banner-card__title {
+    font-size: 2.2rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.banner-card__excerpt {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    opacity: 0.9;
+}
+
+
+/* Buttons */
+.banner-card__button, .news-card__button {
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    align-self: flex-start; /* Align button to start in flex column */
+    letter-spacing: 0.5px;
+}
+
+.banner-card__button:hover, .news-card__button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Grid for smaller news cards */
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.news-card__image {
+    width: 100%;
+    height: 200px; /* Fixed height for consistency */
+    display: block;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05); /* Subtle separator */
+}
+
+.news-card__content {
+    padding: 25px;
+    flex-grow: 1; /* Allow content to grow and push button to bottom */
+    display: flex;
+    flex-direction: column;
+}
+
+.news-card__title {
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.news-card__excerpt {
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    flex-grow: 1; /* Allow excerpt to take available space */
+    opacity: 0.85;
+}
+
+
+/* Keyframe Animation for Banner Pulse */
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 6px 20px var(--box-shadow-light); }
+    50% { transform: scale(1.005); box-shadow: 0 10px 30px var(--box-shadow-light); }
+    100% { transform: scale(1); box-shadow: 0 6px 20px var(--box-shadow-light); }
+}
+
+body.dark-theme .banner-card.animate-pulse {
+    animation: pulse-dark 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dark {
+    0% { transform: scale(1); box-shadow: 0 6px 20px var(--box-shadow-dark); }
+    50% { transform: scale(1.005); box-shadow: 0 10px 30px var(--box-shadow-dark); }
+    100% { transform: scale(1); box-shadow: 0 6px 20px var(--box-shadow-dark); }
+}
+
+.banner-card.animate-pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+    }
+    .header__nav-list {
+        gap: 20px;
+    }
+    .banner-card {
+        grid-template-columns: 1fr; /* Stack image and content on small screens */
+        max-height: none;
+    }
+    .banner-card__content {
+        padding: 20px;
+    }
+    .banner-card__title {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .header__logo {
+        font-size: 1.5rem;
+    }
+    .header__nav-list {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .main-content {
+        padding: 0 10px;
+    }
+    .news-card__content, .banner-card__content {
+        padding: 15px;
+    }
+    .banner-card__button, .news-card__button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}

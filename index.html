@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNIVERSE-NEWS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="light-theme"> <header class="header">
+        <h1 class="header__logo">UNIVERSE-NEWS</h1>
+        <nav>
+            <ul class="header__nav-list">
+                <li><a href="#" class="header__nav-link">Latest</a></li>
+                <li><a href="#" class="header__nav-link">Technology</a></li>
+                <li><a href="#" class="header__nav-link">Sports</a></li>
+                <li><a href="#" class="header__nav-link">Health</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle-button">
+            <span class="icon light-icon">☀️</span>
+            <span class="icon dark-icon">🌙</span>
+        </button>
+    </header>
+
+    <main class="main-content">
+        <section class="banner-section">
+            <div class="banner-card" id="main-banner" data-full-text="Luanda, Angola — In a thrilling development for Angolan sports, rising tennis star João Silva has begun his journey in the first phase of the World Tennis Tour. This event, taking place on home soil, is a significant opportunity for Silva to showcase his talent on an international stage and earn valuable ranking points. Fans are encouraged to come out and support the local favorite as he competes against some of the world's top junior players.">
+                <img src="assets/tennis.jpeg" alt="Tennis player on court" class="banner-card__image">
+                <div class="banner-card__content">
+                    <h2 class="banner-card__title">Tennis: Angolan in the World Tour</h2>
+                    <p class="banner-card__excerpt">The young Angolan tennis player competes in the first phase of the World Tour Luanda. Follow the matches here.</p>
+                    <button class="banner-card__button" id="read-more-btn">Read More</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="news-grid">
+            <div class="news-card" data-full-text="SHENZHEN, China — Huawei has officially unveiled its new groundbreaking AI chip, designed to power the next generation of smartphones and smart devices. The chip promises to deliver unparalleled performance in machine learning tasks, enabling faster and more efficient on-device AI processing. This strategic move positions Huawei at the forefront of the global AI hardware race. The company's CEO stated that the chip will be integrated into their upcoming flagship products, setting a new industry standard.">
+                <img src="assets/huawei.jpg" alt="Huawei AI Chip" class="news-card__image">
+                <div class="news-card__content">
+                    <h3 class="news-card__title">Huawei launches new AI chip</h3>
+                    <p class="news-card__excerpt">The new technology promises to revolutionize data processing on mobile devices. News summary...</p>
+                    <button class="news-card__button">View Details</button>
+                </div>
+            </div>
+
+            <div class="news-card" data-full-text="NYON, Switzerland — The UEFA Champions League group stage has delivered stunning upsets and brilliant performances. A summary of the key matches shows a mix of tactical masterclasses and high-scoring thrillers. Teams like Real Madrid and Manchester City have secured their places in the knockout stage early, while others face a tense final round of matches to advance.">
+                <img src="assets/uefa.png" alt="UEFA Champions League" class="news-card__image">
+                <div class="news-card__content">
+                    <h3 class="news-card__title">Champions League: Highlights</h3>
+                    <p class="news-card__excerpt">An analysis of the main matches and moments from the group stage. News summary...</p>
+                    <button class="news-card__button">View Details</button>
+                </div>
+            </div>
+
+            <div class="news-card" data-full-text="GENEVA, Switzerland — The World Health Organization (WHO) has issued a new global public health alert in response to a recent surge in cases of a newly identified respiratory illness. The organization has provided a comprehensive set of guidelines for governments and citizens worldwide to implement precautionary measures and prevent further spread. Health officials emphasize the importance of vaccination and mask-wearing in high-risk areas.">
+                <img src="assets/who.png" alt="World Health Organization (WHO)" class="news-card__image">
+                <div class="news-card__content">
+                    <h3 class="news-card__title">WHO issues global alert</h3>
+                    <p class="news-card__excerpt">New public health guidelines are published to combat the spread of a virus. News summary...</p>
+                    <button class="news-card__button">View Details</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
